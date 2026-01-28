@@ -1,4 +1,4 @@
-# Some Scripts to use with the app
+Here you will find some scripts to use with the app, you can use them as they are, use as reference or make your own, you can also post your scripts here.
 
 ## Script 1
 - Automatically detects all connected monitors.
