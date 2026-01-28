@@ -100,7 +100,7 @@ echo "Restore script: $RESTORE_SCRIPT"
 
 ---
 
-# Script 2
+## Script 2
 - Kills all running mpvpaper instances
 - Applies the same wallpaper to all detected monitors at once
 - Keeps the restore system compatible with the previous script
