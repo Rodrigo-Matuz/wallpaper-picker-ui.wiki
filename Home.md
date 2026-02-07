@@ -75,14 +75,16 @@ cat << 'EOF' > "$RESTORE_SCRIPT"
 
 BASE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/mpvpaper-wallpapers"
 
+pkill mpvpaper 2>/dev/null
+
 for FILE in "$BASE_DIR"/.last_wallpaper-*; do
   [ -f "$FILE" ] || continue
 
-  MONITOR="${FILE##*-}"
-  WALLPAPER=$(cat "$FILE")
+  MONITOR="$(basename "$FILE" | sed 's/^\.last_wallpaper-//')"
+  WALLPAPER="$(cat "$FILE")"
 
-  pkill -f "mpvpaper-$MONITOR" 2>/dev/null
-  mpvpaper -o "loop no-audio" "$MONITOR" "$WALLPAPER" --title "mpvpaper-$MONITOR" &
+  mpvpaper -o "loop no-audio --title=mpvpaper-$MONITOR" \
+    "$MONITOR" "$WALLPAPER" &
 done
 EOF
 
@@ -167,11 +169,11 @@ pkill mpvpaper 2>/dev/null
 for FILE in "$BASE_DIR"/.last_wallpaper-*; do
   [ -f "$FILE" ] || continue
 
-  MONITOR="${FILE##*-}"
-  WALLPAPER=$(cat "$FILE")
+  MONITOR="$(basename "$FILE" | sed 's/^\.last_wallpaper-//')"
+  WALLPAPER="$(cat "$FILE")"
 
-  mpvpaper -o "loop no-audio" "$MONITOR" "$WALLPAPER" \
-    --title "mpvpaper-$MONITOR" &
+  mpvpaper -o "loop no-audio --title=mpvpaper-$MONITOR" \
+    "$MONITOR" "$WALLPAPER" &
 done
 EOF
 
